@@ -1,0 +1,89 @@
+# Cloud Cost Optimizer 配置文件示例
+# 复制此文件为 config.yaml 并填入实际值
+
+# AWS 配置
+aws:
+  enabled: true
+  access_key_id: "YOUR_AWS_ACCESS_KEY_ID"
+  secret_access_key: "YOUR_AWS_SECRET_ACCESS_KEY"
+  region: "us-east-1"
+  
+  # 成本优化规则
+  thresholds:
+    cpu_idle: 5.0           # CPU 平均使用率低于 5% 视为闲置
+    cpu_underutilized: 20.0  # CPU 平均使用率低于 20% 视为低利用率
+    cpu_overutilized: 80.0   # CPU 平均使用率高于 80% 视为高利用率
+  
+  # 浪费检测规则
+  waste_rules:
+    unused_ebs_days: 30      # EBS 卷未挂载超过 30 天视为浪费
+    old_snapshot_days: 90    # 快照超过 90 天视为可能浪费
+    idle_lb_days: 7          # 负载均衡器无流量超过 7 天视为浪费
+
+# 阿里云配置
+aliyun:
+  enabled: false
+  access_key_id: "YOUR_ALIYUN_ACCESS_KEY_ID"
+  access_key_secret: "YOUR_ALIYUN_ACCESS_KEY_SECRET"
+  region: "cn-hangzhou"
+
+# GCP 配置
+gcp:
+  enabled: false
+  project_id: "YOUR_GCP_PROJECT_ID"
+  credentials_path: "/path/to/service-account-key.json"
+  region: "us-central1"
+
+# 定时任务配置
+schedule:
+  daily_collection: true     # 每日数据收集
+  weekly_analysis: true      # 每周分析
+  monthly_report: true       # 月度报告
+  
+  # 非生产环境夜间停机
+  night_shutdown:
+    enabled: true
+    time: "20:00"            # 晚上 8 点停机
+    startup_time: "09:00"    # 早上 9 点启动
+    weekend_shutdown: true   # 周末停机
+
+# 优化策略配置
+optimization:
+  # 生产环境需要审批
+  production_approval_required: true
+  
+  # 自动执行非生产环境优化
+  auto_execute_non_prod: true
+  
+  # 预留实例建议
+  reserved_instance:
+    enabled: true
+    min_utilization: 0.7     # 最低利用率建议购买预留实例
+    term: 1                  # 预留期限（年）
+
+# 报告配置
+reporting:
+  format: html               # 报告格式: html, json, pdf
+  output_dir: ./reports
+  email:
+    enabled: false
+    smtp_server: "smtp.example.com"
+    smtp_port: 587
+    username: "your-email@example.com"
+    password: "your-password"
+    recipients:
+      - "admin@example.com"
+
+# Terraform 配置
+terraform:
+  repo_path: ./terraform
+  backend_type: s3
+  approval_required: true
+  auto_apply: false
+
+# 日志配置
+logging:
+  level: INFO
+  file: ./logs/optimizer.log
+  max_size: 100MB
+  backup_count: 5
